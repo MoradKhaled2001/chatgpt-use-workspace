@@ -1,0 +1,30 @@
+name: Bug report
+description: Report a reproducible problem with the local development workspace
+title: "[Bug]: "
+labels: []
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include the expected and observed behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Use an isolated fixture. Remove secrets, private paths and personal information.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Platform and commit/version
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs (optional)
+      description: Do not include tokens, URLs containing credentials, or private source.

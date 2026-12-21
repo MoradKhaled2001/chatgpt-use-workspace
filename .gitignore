@@ -1,0 +1,20 @@
+/target
+**/*.rs.bk
+.DS_Store
+*.log
+.chatgpt-use/visual-qa/
+.chatgpt-use/audio/
+
+
+# Local toolchains, caches, build logs and credentials (never publish)
+/.build-tools/
+/WORKPROBE.txt
+.env
+.env.*
+!.env.example
+**/credentials.toml
+**/auth.json
+*.pem
+*.key
+*.pfx
+*.p12

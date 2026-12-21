@@ -1,0 +1,5738 @@
+[
+  {
+    "name": "export_file",
+    "description": "Export a local workspace or explicitly allowed file as a temporary HTTPS download URL that can be given directly to the ChatGPT user. Use when the user asks to send, download, attach, or receive a project file. Requires CHATGPT_USE_PUBLIC_URL; default TTL one hour. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "ttl_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "revoke_export",
+    "description": "Immediately revoke a temporary download URL without deleting the original file. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "export_id": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "export_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_exports",
+    "description": "List active HTTP exports for this workspace without local paths. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "import_chat_file",
+    "description": "Import a file supplied by ChatGPT into the local workspace or explicit allowed root. Use to save, copy, extract, build from, or place an attached file on the PC. An accessible source_url must be explicitly configured in CHATGPT_USE_IMPORT_URLS and requires trusted mode. Without source_url, supply size to begin chunked upload, then use upload_chunk and finish_upload; file:// and private ChatGPT handles cannot be fetched. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "source_url": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "destination": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "sha256": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "destination"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "transfer_file",
+    "description": "High-level file transfer between the local machine and ChatGPT. Use direction=to_chat to return a real temporary HTTPS download URL, or direction=to_pc to import an incoming file. Without source_url, size starts a chunked upload; continue with upload_chunk and finish_upload. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": [
+            "to_chat",
+            "to_pc"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "ttl_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "source_url": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "destination": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "sha256": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "direction"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "file_info",
+    "description": "File metadata, streaming SHA-256 (max 256 MiB), MIME and PNG dimensions. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "share_file",
+    "description": "Create an expiring workspace-bound export handle, not a public URL. Read it with read_shared_file. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "ttl_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "read_shared_file",
+    "description": "Read at most 192 KiB of a shared binary file as base64 with a byte cursor. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "handle"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "revoke_shared_file",
+    "description": "Revoke an export handle. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "handle"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "begin_upload",
+    "description": "Reserve a chunked upload to a new destination. Maximum 256 MiB total; expires after one hour. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sha256": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "path",
+        "size"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "upload_chunk",
+    "description": "Append a base64 upload chunk at the exact sequential byte offset. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "upload_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "data_base64": {
+          "type": "string",
+          "maxLength": 262144
+        }
+      },
+      "required": [
+        "upload_id",
+        "offset",
+        "data_base64"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "finish_upload",
+    "description": "Verify size/checksum and atomically publish without replacing existing files. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "upload_id": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "upload_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "cancel_upload",
+    "description": "Discard upload temporary data. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "upload_id": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "upload_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "copy_file",
+    "description": "Transfer a regular file between workspace and explicit allowed roots. Never overwrite. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "destination": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "source",
+        "destination"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "move_file",
+    "description": "Transfer a regular file between workspace and explicit allowed roots. Never overwrite. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "destination": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "source",
+        "destination"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "artifact_registry",
+    "description": "List up to 200 artifacts generated/exported during this worker session. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "http_request",
+    "description": "Bounded HTTP API request to literal loopback only; no redirects. Response credentials redacted. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "method": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "headers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 65536
+          },
+          "maxProperties": 64
+        },
+        "json": {},
+        "body": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "save_http_response",
+    "description": "Download from literal loopback HTTP(S) into a new file with optional SHA-256. No external hosts or redirects. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "sha256": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "url",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "import_file_from_url",
+    "description": "Download from literal loopback HTTP(S) into a new file with optional SHA-256. No external hosts or redirects. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "sha256": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "url",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "detect_build_targets",
+    "description": "Detect Rust, Node/React Native and Android/Gradle build/test commands. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "build_project",
+    "description": "Start a managed development workflow; return process_id and command plan, not success. Poll read_workflow. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "pattern": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "run_tests",
+    "description": "Start a managed development workflow; return process_id and command plan, not success. Poll read_workflow. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "pattern": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "project_diagnostics",
+    "description": "Start a managed development workflow; return process_id and command plan, not success. Poll read_workflow. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "pattern": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "rerun_failed_tests",
+    "description": "Replay the last test selection (including passing tests); per-runner failed-only replay is not available. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "read_workflow",
+    "description": "Read incremental managed-process output plus bounded compiler/test diagnostic hints. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "process_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "cursor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "process_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "dependency_info",
+    "description": "Inspect package-manager availability, dependency declarations and lockfiles. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "check_outdated_dependencies",
+    "description": "Start npm outdated/ls as a managed process; poll read_workflow. Outdated accesses the package registry. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "explain_dependency_conflicts",
+    "description": "Start npm outdated/ls as a managed process; poll read_workflow. Outdated accesses the package registry. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "env_audit",
+    "description": "List variable names from common .env files; never return values. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "check_required_env",
+    "description": "Check names against the filtered server environment without exposing values. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "names": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 65536
+          },
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "names"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "save_task_state",
+    "description": "Persist up to 64 KiB of resumable context under the user state directory, keyed by workspace. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "context": {}
+      },
+      "required": [
+        "task_id",
+        "context"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "load_task_state",
+    "description": "Load workspace-specific saved task context. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "task_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_saved_tasks",
+    "description": "List workspace-specific saved task IDs. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "structured_diff_review",
+    "description": "Return bounded heuristic review hints from unstaged tracked changes; not verified defects. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_worktrees",
+    "description": "List Git worktrees in porcelain format. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "create_branch",
+    "description": "Create/switch a conservative branch name through Git; hooks disabled. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "branch": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "branch"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "switch_branch",
+    "description": "Create/switch a conservative branch name through Git; hooks disabled. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "branch": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "branch"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "create_worktree",
+    "description": "Create a new worktree and branch inside workspace or explicit allowed root. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "branch": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "path",
+        "branch"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "remove_worktree",
+    "description": "Remove a clean Git worktree; never force; confirm:true required. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "confirm": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path",
+        "confirm"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "watch_files",
+    "description": "Snapshot 1..100 explicit paths; poll read_watch for size/mtime changes. One hour expiry. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 65536
+          },
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "paths"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "read_watch",
+    "description": "Read changes since the last poll. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "watch_id": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "watch_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "stop_watch",
+    "description": "Release a polling watcher. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "watch_id": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "watch_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "watch_logs",
+    "description": "Read a log incrementally with a byte cursor and truncation detection. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "resource_monitor",
+    "description": "Worker memory and host resource summary. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "port_info",
+    "description": "Probe a literal loopback TCP port; does not infer process ownership. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "port": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "port"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_open_project_ports",
+    "description": "Probe up to 32 caller-specified/default loopback development ports. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ports": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "maxItems": 32
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_servers",
+    "description": "List managed processes only. Does not discover unrelated machine processes. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "kill_server",
+    "description": "Stop a managed process tree by process_id only; never kill arbitrary port owners. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "process_id": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "process_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "react_native_health_check",
+    "description": "Static mobile environment report; runtime device/Metro/build state requires separate tools. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "android_build_health_check",
+    "description": "Static mobile environment report; runtime device/Metro/build state requires separate tools. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "adb_devices",
+    "description": "List Android devices and emulator state. Requires ADB. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "install_apk",
+    "description": "Install an APK from an allowed path with adb install -r. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "uninstall_app",
+    "description": "Destructive app data operation; requires explicit confirm:true. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "package": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "confirm": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "package",
+        "confirm"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "clear_app_data",
+    "description": "Destructive app data operation; requires explicit confirm:true. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "package": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "confirm": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "package",
+        "confirm"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "launch_app",
+    "description": "Perform the named Android package operation via ADB. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "package": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "package"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "stop_app",
+    "description": "Perform the named Android package operation via ADB. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "package": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "package"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_package_info",
+    "description": "Perform the named Android package operation via ADB. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "package": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "package"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_installed_packages",
+    "description": "List up to 1000 Android package names. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "logcat",
+    "description": "Capture a bounded logcat tail. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "lines": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "start_logcat_session",
+    "description": "Start managed streaming logcat; poll read_logcat_session. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "read_logcat_session",
+    "description": "Read managed logcat output incrementally. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "process_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "cursor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "process_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "stop_logcat_session",
+    "description": "Stop a managed logcat process. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "process_id": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "process_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "screenshot_device",
+    "description": "Capture device PNG into a new allowed file; use share_file to export. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "screenshot_ui",
+    "description": "Capture device PNG into a new allowed file; use share_file to export. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "pull_file_from_device",
+    "description": "Transfer a file using ADB; device paths limited to shared storage or /data/local/tmp. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "remote": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "path",
+        "remote"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "push_file_to_device",
+    "description": "Transfer a file using ADB; device paths limited to shared storage or /data/local/tmp. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "remote": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "path",
+        "remote"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "tap",
+    "description": "Tap a device screen coordinate. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "swipe",
+    "description": "Swipe between coordinates with bounded duration. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "x1": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "y1": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "x2": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "y2": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "x1",
+        "y1",
+        "x2",
+        "y2"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "type_text",
+    "description": "Type conservative ASCII through adb input. Unicode requires a future IME backend. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "press_key",
+    "description": "Send an Android keycode 0..288. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "keycode": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "keycode"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "press_back",
+    "description": "Send the Android navigation key. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "press_home",
+    "description": "Send the Android navigation key. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_ui_elements",
+    "description": "Dump at most 1000 UIAutomator hierarchy elements. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "find_element",
+    "description": "Find UIAutomator elements by exact text, resource-id or content-desc. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "by": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "by",
+        "value"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "wait_for_element",
+    "description": "Find UIAutomator elements by exact text, resource-id or content-desc. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "by": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "by",
+        "value"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "computer_status",
+    "description": "Report Windows computer-use backends without moving input or opening applications. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "computer_list_windows",
+    "description": "List visible Windows application windows through Microsoft winapp UI Automation. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "show_hidden": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "not": {
+        "required": [
+          "app",
+          "hwnd"
+        ]
+      }
+    }
+  },
+  {
+    "name": "computer_inspect",
+    "description": "Inspect the Windows UI Automation tree. Use interactive:true to focus on actionable controls. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "interactive": {
+          "type": "boolean"
+        },
+        "hide_offscreen": {
+          "type": "boolean"
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_search",
+    "description": "Search Windows UI Automation elements and return stable semantic slugs for later actions. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "query": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_get_value",
+    "description": "Read text/value/selection from a Windows UI Automation element. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "selector": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "selector"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_get_property",
+    "description": "Read Windows UI Automation properties from an element. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "property": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "selector"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_set_value",
+    "description": "Set a value through UIA without raw keyboard injection when supported. Full profile. Requires trusted/dangerous mode. Observe/act/verify with an existing foreground target. High-risk/opaque actions require explicit per-action confirm:true. Semantic selectors first. outcome_verified requires verify_selector; failure after input must not be blindly retried.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "confirm": {
+          "type": "boolean"
+        },
+        "high_risk": {
+          "type": "boolean"
+        },
+        "expected_hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "expected_process": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "expected_title": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "fallback_reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "verify_selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "verify_value": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "selector",
+        "value"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_invoke",
+    "description": "Activate/select/toggle/expand a semantic Windows UI Automation element. Full profile. Requires trusted/dangerous mode. Observe/act/verify with an existing foreground target. High-risk/opaque actions require explicit per-action confirm:true. Semantic selectors first. outcome_verified requires verify_selector; failure after input must not be blindly retried.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "invoke",
+            "select",
+            "toggle",
+            "toggle-on",
+            "toggle-off",
+            "expand",
+            "collapse"
+          ]
+        },
+        "confirm": {
+          "type": "boolean"
+        },
+        "high_risk": {
+          "type": "boolean"
+        },
+        "expected_hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "expected_process": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "expected_title": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "fallback_reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "verify_selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "verify_value": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "selector"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_click",
+    "description": "Move the real mouse and click a semantic Windows UI Automation element. Full profile. Requires trusted/dangerous mode. Observe/act/verify with an existing foreground target. High-risk/opaque actions require explicit per-action confirm:true. Semantic selectors first. outcome_verified requires verify_selector; failure after input must not be blindly retried.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "button": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "double": {
+          "type": "boolean"
+        },
+        "confirm": {
+          "type": "boolean"
+        },
+        "high_risk": {
+          "type": "boolean"
+        },
+        "expected_hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "expected_process": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "expected_title": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "fallback_reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "verify_selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "verify_value": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "selector"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_hover",
+    "description": "Move the real mouse over a semantic Windows UI Automation element. Full profile. Requires trusted/dangerous mode. Observe/act/verify with an existing foreground target. High-risk/opaque actions require explicit per-action confirm:true. Semantic selectors first. outcome_verified requires verify_selector; failure after input must not be blindly retried.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "dwell_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "confirm": {
+          "type": "boolean"
+        },
+        "high_risk": {
+          "type": "boolean"
+        },
+        "expected_hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "expected_process": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "expected_title": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "fallback_reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "verify_selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "verify_value": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "selector"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_drag",
+    "description": "Drag with the real mouse between semantic selectors and/or screen x,y coordinates. Full profile. Requires trusted/dangerous mode. Observe/act/verify with an existing foreground target. High-risk/opaque actions require explicit per-action confirm:true. Semantic selectors first. outcome_verified requires verify_selector; failure after input must not be blindly retried.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "from": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "to": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "button": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "hold_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "dwell_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "confirm": {
+          "type": "boolean"
+        },
+        "high_risk": {
+          "type": "boolean"
+        },
+        "expected_hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "expected_process": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "expected_title": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "fallback_reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "verify_selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "verify_value": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_scroll",
+    "description": "Scroll a semantic element via UIA or real mouse wheel. Pass exactly one of direction/to/wheel. Full profile. Requires trusted/dangerous mode. Observe/act/verify with an existing foreground target. High-risk/opaque actions require explicit per-action confirm:true. Semantic selectors first. outcome_verified requires verify_selector; failure after input must not be blindly retried.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "up",
+            "down",
+            "left",
+            "right"
+          ]
+        },
+        "to": {
+          "type": "string",
+          "enum": [
+            "top",
+            "bottom"
+          ]
+        },
+        "wheel": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "confirm": {
+          "type": "boolean"
+        },
+        "high_risk": {
+          "type": "boolean"
+        },
+        "expected_hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "expected_process": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "expected_title": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "fallback_reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "verify_selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "verify_value": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "selector"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_send_keys",
+    "description": "Send keyboard input to a Windows app, optionally focusing an element first. Use verbatim:true for literal text. Non-verbatim input needs confirm:true; global shortcuts also need allow_system_keys:true. send_input:true uses OS-wide SendInput. Full profile. Requires trusted/dangerous mode. Observe/act/verify with an existing foreground target. High-risk/opaque actions require explicit per-action confirm:true. Semantic selectors first. outcome_verified requires verify_selector; failure after input must not be blindly retried.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "keys": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "verbatim": {
+          "type": "boolean"
+        },
+        "send_input": {
+          "type": "boolean"
+        },
+        "allow_system_keys": {
+          "type": "boolean"
+        },
+        "confirm": {
+          "type": "boolean"
+        },
+        "high_risk": {
+          "type": "boolean"
+        },
+        "expected_hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "expected_process": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "expected_title": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "fallback_reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "verify_selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "verify_value": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "keys"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_focus",
+    "description": "Bring a Windows app forward and focus a semantic UI Automation element. Full profile. Requires trusted/dangerous mode. Observe/act/verify with an existing foreground target. High-risk/opaque actions require explicit per-action confirm:true. Semantic selectors first. outcome_verified requires verify_selector; failure after input must not be blindly retried.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "confirm": {
+          "type": "boolean"
+        },
+        "high_risk": {
+          "type": "boolean"
+        },
+        "expected_hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "expected_process": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "expected_title": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "fallback_reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "verify_selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "verify_value": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "selector"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_get_focused",
+    "description": "Read the Windows UI Automation element that currently has keyboard focus. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_scroll_into_view",
+    "description": "Scroll a semantic Windows UI Automation element into the visible region. Full profile. Requires trusted/dangerous mode. Observe/act/verify with an existing foreground target. High-risk/opaque actions require explicit per-action confirm:true. Semantic selectors first. outcome_verified requires verify_selector; failure after input must not be blindly retried.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "confirm": {
+          "type": "boolean"
+        },
+        "high_risk": {
+          "type": "boolean"
+        },
+        "expected_hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "expected_process": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "expected_title": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "fallback_reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "verify_selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "verify_value": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "selector"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_wait_for",
+    "description": "Wait for a Windows UI element/value/disappearance. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "gone": {
+          "type": "boolean"
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "contains": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "selector"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_screenshot",
+    "description": "Capture a target-scoped PNG into a new local allowed file. focus:true and capture_screen:true are rejected; focus explicitly first. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "capture_screen": {
+          "type": "boolean"
+        },
+        "focus": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_observe",
+    "description": "Capture semantic Windows UI Automation state plus a screenshot in one bounded observation. Prefer semantic selectors; use coordinates only for inaccessible canvas UI. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "interactive": {
+          "type": "boolean"
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "focus": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_verify",
+    "description": "Wait for an expected Windows UI state and optionally capture a screenshot as visual evidence. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "gone": {
+          "type": "boolean"
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "contains": {
+          "type": "boolean"
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "selector"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_touch",
+    "description": "Inject synthetic Windows touch gestures for UI/canvas targets. Full profile. Requires trusted/dangerous mode. Observe/act/verify with an existing foreground target. High-risk/opaque actions require explicit per-action confirm:true. Semantic selectors first. outcome_verified requires verify_selector; failure after input must not be blindly retried.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "at": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "gesture": {
+          "type": "string",
+          "enum": [
+            "tap",
+            "double-tap",
+            "long-press",
+            "swipe",
+            "pinch",
+            "stretch"
+          ]
+        },
+        "to_point": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "hold_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "distance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "confirm": {
+          "type": "boolean"
+        },
+        "high_risk": {
+          "type": "boolean"
+        },
+        "expected_hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "expected_process": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "expected_title": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "fallback_reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "verify_selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "verify_value": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_pen",
+    "description": "Inject synthetic Windows pen/stylus input or an ink path. Full profile. Requires trusted/dangerous mode. Observe/act/verify with an existing foreground target. High-risk/opaque actions require explicit per-action confirm:true. Semantic selectors first. outcome_verified requires verify_selector; failure after input must not be blindly retried.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "at": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "pressure": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "tilt_x": {
+          "type": "integer",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "tilt_y": {
+          "type": "integer",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "eraser": {
+          "type": "boolean"
+        },
+        "confirm": {
+          "type": "boolean"
+        },
+        "high_risk": {
+          "type": "boolean"
+        },
+        "expected_hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "expected_process": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "expected_title": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "fallback_reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "verify_selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "verify_value": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_record",
+    "description": "Record a bounded Windows app/window/element interaction to a new MP4 file. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "duration_sec": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 15
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "app"
+          ],
+          "not": {
+            "required": [
+              "hwnd"
+            ]
+          }
+        },
+        {
+          "required": [
+            "hwnd"
+          ],
+          "not": {
+            "required": [
+              "app"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "computer_pointer",
+    "description": "Low-level visible Windows pointer fallback for canvas/non-UIA targets. Prefer semantic winapp tools; requires expected_hwnd, confirm:true and fallback_reason; foreground, window bounds and physical monitors are checked. action defaults to move. Full profile. Requires trusted/dangerous mode. Observe/act/verify with an existing foreground target. High-risk/opaque actions require explicit per-action confirm:true. Semantic selectors first. outcome_verified requires verify_selector; failure after input must not be blindly retried.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "move",
+            "click",
+            "double-click",
+            "right-click",
+            "drag",
+            "scroll"
+          ]
+        },
+        "x": {
+          "type": "integer",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "y": {
+          "type": "integer",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "x2": {
+          "type": "integer",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "y2": {
+          "type": "integer",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "confirm": {
+          "type": "boolean"
+        },
+        "high_risk": {
+          "type": "boolean"
+        },
+        "expected_hwnd": {
+          "type": "string",
+          "pattern": "^(?:0x[0-9a-fA-F]{1,16}|[0-9]{1,20})$"
+        },
+        "expected_process": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "expected_title": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "fallback_reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "verify_selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "verify_value": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "expected_hwnd",
+        "fallback_reason",
+        "confirm"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "figma_computer_status",
+    "description": "Check whether Figma Desktop is reachable through the Windows computer-use backend and explain the preferred semantic/canvas workflow. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "figma_observe",
+    "description": "Observe Figma Desktop with an interactive UIA tree plus a screenshot. Use semantic selectors for menus/toolbars and pointer/drag for inaccessible canvas content. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "focus": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "open_page",
+    "description": "Open an isolated headless Playwright page. Only literal loopback network allowed; optional Playwright >=1.48 and Chromium required. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "navigate",
+    "description": "Navigate an isolated page to literal loopback. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "page_id",
+        "url"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "click_element",
+    "description": "Click a Playwright locator. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "selector": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "page_id",
+        "selector"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "type_into",
+    "description": "Fill a Playwright locator. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "page_id",
+        "selector",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "wait_for_selector",
+    "description": "Wait at most 15 seconds for a visible selector. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "selector": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "page_id",
+        "selector"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "take_page_screenshot",
+    "description": "Save a PNG of an isolated test page to a new file. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "full_page": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "page_id",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "read_console_logs",
+    "description": "Read/close an existing isolated browser page; bounded session data. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "page_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "read_network_requests",
+    "description": "Read/close an existing isolated browser page; bounded session data. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "page_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "close_page",
+    "description": "Read/close an existing isolated browser page; bounded session data. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "page_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_pages",
+    "description": "List isolated browser pages owned by this worker. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "code_intelligence_status",
+    "description": "Detect native Rust, C/C++ and Python language server executables. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "go_to_definition",
+    "description": "Query a real LSP backend. Zero-based line and UTF-16 character. Fresh bounded session; project code may run. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "character": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "backend": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "path",
+        "line",
+        "character"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "find_references",
+    "description": "Query a real LSP backend. Zero-based line and UTF-16 character. Fresh bounded session; project code may run. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "character": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "backend": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "path",
+        "line",
+        "character"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "hover_info",
+    "description": "Query a real LSP backend. Zero-based line and UTF-16 character. Fresh bounded session; project code may run. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "character": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "backend": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "path",
+        "line",
+        "character"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "find_implementations",
+    "description": "Query a real LSP backend. Zero-based line and UTF-16 character. Fresh bounded session; project code may run. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "character": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "backend": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "path",
+        "line",
+        "character"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "document_symbols",
+    "description": "Query document symbols/diagnostics from a real LSP server. No synthetic semantic results. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "backend": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "diagnostics",
+    "description": "Query document symbols/diagnostics from a real LSP server. No synthetic semantic results. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "backend": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "workspace_symbols",
+    "description": "Query an available language server for workspace symbols. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "backend": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "query": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "backend"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "zip_paths",
+    "description": "Create a portable uncompressed ZIP from explicit files. 1000 files/64 MiB total; no overwrite. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 65536
+          },
+          "maxItems": 1000
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "paths",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "unzip_archive",
+    "description": "Preflight ZIP paths, sizes, CRCs and links before extraction. Store/deflate only; no ZIP64; no overwrite. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "destination": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "path",
+        "destination"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "image_resize",
+    "description": "Transform PNG/JPEG/WEBP using optional ImageMagick; strip metadata; new destination required. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "quality": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "source",
+        "path",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "image_convert",
+    "description": "Transform PNG/JPEG/WEBP using optional ImageMagick; strip metadata; new destination required. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "quality": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "source",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "image_compress",
+    "description": "Transform PNG/JPEG/WEBP using optional ImageMagick; strip metadata; new destination required. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "quality": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "source",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "strip_image_metadata",
+    "description": "Transform PNG/JPEG/WEBP using optional ImageMagick; strip metadata; new destination required. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "quality": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "source",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "db_schema",
+    "description": "Read SQLite schema using Node built-in read-only SQLite. No remote databases. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "db_query_readonly",
+    "description": "Read a single SQLite SELECT; 200 rows/64 KiB, extension loading disabled. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "sql": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "path",
+        "sql"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_migrations",
+    "description": "List up to 200 migration files in one workspace directory. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "migration_status",
+    "description": "List migration files; applied status is explicitly unknown without a configured framework ledger. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_project_context",
+    "description": "Detect Unity/React/Three.js/Blender/Flutter/Rust/Node context and active tool groups. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "tool_groups_status",
+    "description": "Show project-aware tool-group activation from .chatgpt-use/config.json. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "dependency_doctor",
+    "description": "Check optional local dependencies without failing the application. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "capabilities",
+    "description": "Show currently available local capabilities for this workspace. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "classify_asset_license",
+    "description": "Classify a declared asset license for commercial-safe automatic use. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "license": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "commercial_project": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "license"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "inspect_asset",
+    "description": "Inspect basic asset metadata without modifying the source. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "find_duplicate_assets",
+    "description": "Hash bounded files to find exact duplicate assets. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "max_files": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "performance_inspect",
+    "description": "Run lightweight static performance-risk checks for large images/audio/3D assets. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "inspect_audio",
+    "description": "Inspect audio metadata using ffprobe when available. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "process_audio",
+    "description": "Create a new processed audio file using local FFmpeg; never overwrite the source. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "trim_silence": {
+          "type": "boolean"
+        },
+        "volume_db": {
+          "type": "number",
+          "minimum": -30,
+          "maximum": 30
+        },
+        "fade_in_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "fade_out_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "mono": {
+          "type": "boolean"
+        },
+        "sample_rate": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "duration_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "quality": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "source",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "convert_audio",
+    "description": "Create a new processed audio file using local FFmpeg; never overwrite the source. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "trim_silence": {
+          "type": "boolean"
+        },
+        "volume_db": {
+          "type": "number",
+          "minimum": -30,
+          "maximum": 30
+        },
+        "fade_in_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "fade_out_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "mono": {
+          "type": "boolean"
+        },
+        "sample_rate": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "duration_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "quality": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "source",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "prepare_audio_for_unity",
+    "description": "Create a new processed audio file using local FFmpeg; never overwrite the source. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "trim_silence": {
+          "type": "boolean"
+        },
+        "volume_db": {
+          "type": "number",
+          "minimum": -30,
+          "maximum": 30
+        },
+        "fade_in_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "fade_out_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "mono": {
+          "type": "boolean"
+        },
+        "sample_rate": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "duration_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "quality": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "source",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "prepare_audio_for_web",
+    "description": "Create a new processed audio file using local FFmpeg; never overwrite the source. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "trim_silence": {
+          "type": "boolean"
+        },
+        "volume_db": {
+          "type": "number",
+          "minimum": -30,
+          "maximum": 30
+        },
+        "fade_in_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "fade_out_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "mono": {
+          "type": "boolean"
+        },
+        "sample_rate": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "duration_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "quality": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "source",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "generate_procedural_sfx",
+    "description": "Generate a short local PCM WAV UI sound with no third-party asset dependency. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "click",
+            "beep",
+            "pop",
+            "confirm",
+            "error",
+            "coin",
+            "blip",
+            "swoosh"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "duration_seconds": {
+          "type": "number",
+          "minimum": 0.04,
+          "maximum": 1.5
+        },
+        "frequency": {
+          "type": "number",
+          "minimum": 20,
+          "maximum": 20000
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "write_sound_attribution",
+    "description": "Write provenance metadata for selected sound assets. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "entries"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "inspect_visual_state",
+    "description": "Inspect measurable DOM/layout problems in an open isolated browser page. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "page_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "capture_visual_state",
+    "description": "Capture a bounded screenshot plus measurable layout findings. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "full_page": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "page_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "run_visual_qa",
+    "description": "Run quick/normal/full viewport matrix checks with bounded iteration metadata. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "quick",
+            "normal",
+            "full"
+          ]
+        },
+        "max_iterations": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        }
+      },
+      "required": [
+        "page_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "review_ui_ux",
+    "description": "Return structured UI/UX findings without rewriting files. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "modify": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "page_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compare_visual_states",
+    "description": "Compare before/after screenshots by bounded byte hash. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "before": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "after": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "before",
+        "after"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "unity_mcp_setup_status",
+    "description": "Report free CoplayDev Unity MCP setup/package status. Runtime connection is never claimed without verification. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "blender_mcp_setup_status",
+    "description": "Report free local Blender MCP prerequisites with telemetry-disabled setup guidance. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "playwright_mcp_setup_status",
+    "description": "Report Microsoft Playwright MCP/local browser backend setup status. Read-only profile.",
+    "read_only": true,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "prepare_asset_for_unity",
+    "description": "Plan or run a non-destructive Blender export copy for Unity; simplification is never automatic. Full profile. Requires trusted/dangerous mode.",
+    "read_only": false,
+    "requires_trusted": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "destination": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "glb",
+            "gltf",
+            "fbx"
+          ]
+        },
+        "apply_transforms": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "multi_agent_start",
+    "description": "Manager: start an operation with a maximum TOTAL including you. Omitted/1 means normal manager-only mode and no worker infrastructure. 2..5 gives capacity for 1..4 workers, allocated only for meaningful tasks. Never start extra agents without explicit user request. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "total_agents": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "default": 1
+        }
+      },
+      "required": [
+        "task"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "multi_agent_status",
+    "description": "Manager progress/dashboard data: workers, tasks, messages, branches, results, locks and pending approvals. Also restores persisted state after restart; disconnected workers require explicit restart. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "multi_agent_cancel",
+    "description": "Manager: cancel all active/waiting workers and their owned processes; retain code, branches and worktrees. Provider generation may finish remotely. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "multi_agent_finish",
+    "description": "Manager: finish only after all tasks are integrated/cancelled and successful final validation in the combined workspace. Supply managed process IDs started after the last integration/edit. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "process_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "maxItems": 64,
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        }
+      },
+      "required": [
+        "process_ids",
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "register_agent",
+    "description": "Manager: reserve a named worker within selected capacity. Does not launch a model or create a worktree until assigned ready work. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        }
+      },
+      "required": [
+        "name",
+        "role"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "list_agents",
+    "description": "List manager and registered workers with structured status. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "agent_status",
+    "description": "Inspect one agent; defaults to authenticated caller. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "agent_id": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "read_agent_log",
+    "description": "Read bounded user-safe tool/status events. No model reasoning is logged. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "agent_id": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "list_agent_worktrees",
+    "description": "List all task branches and retained worktree paths. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "send_agent_message",
+    "description": "Send a structured message; sender identity is assigned by the controller. Workers ask manager first. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "to": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "task_id": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "info",
+            "question",
+            "answer",
+            "blocked",
+            "progress",
+            "result",
+            "review_request",
+            "instruction",
+            "warning"
+          ]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        }
+      },
+      "required": [
+        "to",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "broadcast_agent_message",
+    "description": "Manager: send an instruction/info message to all workers. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "info",
+            "question",
+            "answer",
+            "blocked",
+            "progress",
+            "result",
+            "review_request",
+            "instruction",
+            "warning"
+          ]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        }
+      },
+      "required": [
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "read_agent_messages",
+    "description": "Read up to 50 unread messages and mark them read. Workers may only access their own inbox. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "agent_id": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "agent_inbox",
+    "description": "Peek at up to 50 unread messages without marking them read. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "agent_id": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "wait_agent_message",
+    "description": "Worker: wait up to 60 seconds for a manager reply, without holding the browser. If empty, poll again; do not guess the answer. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "update_agent_status",
+    "description": "Worker: record concise visible progress or a blocked/waiting state without exposing reasoning. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "working",
+            "waiting",
+            "blocked"
+          ]
+        },
+        "progress": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        }
+      },
+      "required": [
+        "status",
+        "progress"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "create_task",
+    "description": "Manager: create a one-level task. Dependencies must be existing tasks and start only after integration. Declare shared resources before assignment. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 512,
+            "minLength": 1
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "title",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "assign_task",
+    "description": "Manager: assign an idle task to an available worker. Scheduler starts ready tasks concurrently within capacity. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "agent_id": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "task_id",
+        "agent_id"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "accept_task",
+    "description": "Worker: inspect and acknowledge its assigned active task. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "complete_task",
+    "description": "Submit a structured result for the assigned task. Completion requires actual transport exit and manager review; never auto-merges. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "result": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192
+            },
+            "tests": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "maxItems": 32
+            },
+            "build": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "maxItems": 32
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "maxItems": 32
+            }
+          },
+          "required": [
+            "summary"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "submit_task_result",
+    "description": "Submit a structured result for the assigned task. Completion requires actual transport exit and manager review; never auto-merges. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "result": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192
+            },
+            "tests": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "maxItems": 32
+            },
+            "build": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "maxItems": 32
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "maxItems": 32
+            }
+          },
+          "required": [
+            "summary"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "fail_task",
+    "description": "Submit a structured result for the assigned task. Completion requires actual transport exit and manager review; never auto-merges. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "result": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192
+            },
+            "tests": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "maxItems": 32
+            },
+            "build": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "maxItems": 32
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "maxItems": 32
+            }
+          },
+          "required": [
+            "summary"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "cancel_task",
+    "description": "Manager: cancel one task; preserve its worktree. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "task_id"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "task_status",
+    "description": "Inspect a task; worker defaults to its own task. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "list_tasks",
+    "description": "List structured tasks, dependencies, result/test metadata and integration status. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "restart_worker",
+    "description": "Manager: restart stopped failed/review/blocked task in its retained worktree. At most three attempts. No automatic provider retries. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "task_id"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "reassign_task",
+    "description": "Manager: move stopped recoverable task and its existing worktree to an available worker, then restart within retry budget. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "agent_id": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "task_id",
+        "agent_id"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "review_worker_result",
+    "description": "Manager: inspect bounded before/after previews, tests and files, then accept/request_changes/reject. Acceptance fingerprints exact bytes. Request changes requires feedback and explicit restart_worker. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "inspect",
+            "accept",
+            "request_changes",
+            "reject"
+          ]
+        },
+        "feedback": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        }
+      },
+      "required": [
+        "task_id"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "merge_worker_result",
+    "description": "Manager: integrate only an accepted unchanged result. Preflight all files against baseline, preserve unrelated human changes and Git index. Conflicts returned without mutation; no commits. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "task_id"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "reject_worker_result",
+    "description": "Manager: reject a stopped result, retaining worktree for inspection or explicit discard. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "task_id"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "read_worker_file",
+    "description": "Manager: read one worktree-relative UTF-8 file, max 256 KiB, to review a worker result. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        }
+      },
+      "required": [
+        "task_id",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "cleanup_agent_worktree",
+    "description": "Manager: remove only a stopped owned worktree that still matches integrated bytes, or explicitly discard it. Never removes unreviewed work implicitly. Branch/result metadata retained; raw baseline removed. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "discard": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "task_id"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "acquire_agent_resource",
+    "description": "Claim a cooperative cross-process resource lease. acquired=false means wait, not success. Desktop tools use desktop:computer; device tools use android-device:shared; browser tools use browser:automation. Arbitrary shell/shared external paths require explicit claims. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "resource": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "resource"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "release_agent_resource",
+    "description": "Release a resource owned by the authenticated caller; stop dependent managed processes first. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "resource": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "resource"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "allocate_agent_port",
+    "description": "Reserve an available loopback port using a live socket and logical lease. Handoff immediately before starting server. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "handoff_agent_port",
+    "description": "Release the reservation socket so your server can bind, retaining logical port ownership. Unrelated applications may race; handle bind failure. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        }
+      },
+      "required": [
+        "port"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  },
+  {
+    "name": "approve_worker_action",
+    "description": "Manager: resolve a pending worker tool action under inherited per-action approval policy. Uses the same workspace and command permissions. Full profile.",
+    "read_only": false,
+    "requires_trusted": false,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "approval_id": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "allow": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "approval_id",
+        "allow"
+      ],
+      "additionalProperties": false
+    },
+    "backend": "rust-agents"
+  }
+]

@@ -1,0 +1,17 @@
+name: Feature request
+description: Propose a focused workspace improvement
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: User problem and use case
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed capability
+      description: Mention affected profiles, permissions and optional backends.
+    validations:
+      required: true

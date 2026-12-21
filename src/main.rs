@@ -1,0 +1,49 @@
+//! chatgpt-use — drive a logged-in ChatGPT web subscription as a coding-agent
+//! backend via `chrome-use`. Three modes share one engine (see README):
+//!   ask   — Mode 1 (sidekick): one-shot question, no tools
+//!   run   — Mode 2 (brain): ChatGPT drives local tools in an agent loop
+//!   serve — Mode 3 (drop-in): Anthropic-compatible shim for Claude Code
+//!
+//! main.rs owns the CLI surface and module wiring ONLY. Implementation lives in
+//! the leaf modules below, each independently owned so they never collide.
+
+mod agents;
+mod channel; // chrome-use-driven transport to the ChatGPT web conversation
+mod cli; // clap argument definitions
+mod cmd; // subcommand entry points (ask / run / serve / mcp / handoff)
+mod delegation; // structured delegation packets (the planner/reviewer main line)
+mod ledger; // append-only audit trail at ~/.chatgpt-use/ledger.jsonl
+mod oauth; // OAuth 2.1 + PKCE provider for the MCP server
+mod platform; // OS-specific paths and process conventions
+mod protocol; // tool-call text protocol: types, system prompt, parsing, rendering
+mod receipt; // ask --request-id: durable per-request receipts
+mod structured; // ask --output-schema: validate a reply against a caller's JSON Schema
+mod tools; // local tool executor (read_file / write_file / bash / grep / list_dir)
+
+use clap::Parser;
+use cli::{Cli, Command};
+
+fn main() {
+    let cli = Cli::parse();
+    let result = match &cli.command {
+        Command::Ask(args) => cmd::ask::run(args),
+        Command::Run(args) => cmd::run::run(args),
+        Command::Serve(args) => cmd::serve::run(args),
+        Command::Mcp(args) => cmd::mcp::run(args),
+        Command::Handoff(args) => cmd::handoff::run(args),
+        Command::Init(args) => cmd::init::run(args),
+        Command::Work(args) => cmd::work::run(args),
+        Command::Refresh(args) => cmd::refresh::run(args),
+        Command::Status(args) => cmd::status::run(args),
+        Command::Resume(args) => cmd::resume::run(args),
+        Command::Cancel(args) => cmd::cancel::run(args),
+        Command::Doctor(args) => cmd::diagnostics::run("dependency_doctor", args),
+        Command::Capabilities(args) => cmd::diagnostics::run("capabilities", args),
+        Command::ToolGroups(args) => cmd::diagnostics::run("tool_groups_status", args),
+        Command::AgentWorker => agents::worker::main(),
+    };
+    if let Err(e) = result {
+        eprintln!("error: {e:#}");
+        std::process::exit(1);
+    }
+}
