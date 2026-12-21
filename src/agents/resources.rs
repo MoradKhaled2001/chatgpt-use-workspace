@@ -12,8 +12,16 @@ use std::{
 
 struct Lease {
     owner: String,
-    _file: fs::File,
+    file: fs::File,
     socket: Option<TcpListener>,
+}
+impl Drop for Lease {
+    fn drop(&mut self) {
+        // Explicitly release the advisory lock before closing the handle. On Unix,
+        // concurrent process creation can temporarily inherit the open file
+        // description, so close alone does not always release it immediately.
+        let _ = self.file.unlock();
+    }
 }
 #[derive(Default)]
 pub struct Locks {
@@ -62,7 +70,7 @@ impl Locks {
                     name.into(),
                     Lease {
                         owner: owner.into(),
-                        _file: file,
+                        file,
                         socket: None,
                     },
                 );
