@@ -343,14 +343,21 @@ pub fn serve(request: tiny_http::Request) {
         let _ = request.respond(tiny_http::Response::empty(405));
         return;
     }
-    if DOWNLOADS
-        .fetch_update(Ordering::AcqRel, Ordering::Acquire, |n| {
-            (n < 8).then_some(n + 1)
-        })
-        .is_err()
-    {
-        let _ = request.respond(tiny_http::Response::empty(503));
-        return;
+    let mut current = DOWNLOADS.load(Ordering::Acquire);
+    loop {
+        if current >= 8 {
+            let _ = request.respond(tiny_http::Response::empty(503));
+            return;
+        }
+        match DOWNLOADS.compare_exchange_weak(
+            current,
+            current + 1,
+            Ordering::AcqRel,
+            Ordering::Acquire,
+        ) {
+            Ok(_) => break,
+            Err(observed) => current = observed,
+        }
     }
     std::thread::spawn(move || {
         struct Slot;
